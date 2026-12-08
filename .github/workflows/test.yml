@@ -1,0 +1,24 @@
+name: test
+
+# Fork-only CI: runs the upstream unit-test and build steps on PRs into this
+# private ci/ branch, so a commit can be checked before it goes to kiwix.
+on:
+  pull_request:
+    branches:
+      - ci/test-base
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npx eslint www/js tests/unit
+      - run: npm run test-unit
+      - run: npm run build
