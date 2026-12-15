@@ -255,7 +255,7 @@ function fillBalloonString (paras, baseURL, pathPrefix) {
                 const href = link.getAttribute('href');
                 if (href && !/^#/.test(href)) {
                     const zimURL = uiUtil.deriveZimUrlFromRelativeUrl(href, baseURL);
-                    link.href = pathPrefix + encodeZimPath(zimURL);
+                    link.href = pathPrefix + encodeURI(zimURL);
                 }
             });
         }
