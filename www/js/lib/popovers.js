@@ -183,7 +183,7 @@ function parseArticleContentForBalloon(htmlArticle, zimURL, articleDocument) {
     
     if (articleBody) {
         // Establish the popup balloon's base URL and the absolute path for calculating the ZIM URL of links and images
-        const balloonBaseURL = encodeZimPath(zimURL.replace(/[^/]+$/, ''));
+        const balloonBaseURL = encodeURI(zimURL.replace(/[^/]+$/, ''));
         const docUrl = new URL(articleDocument.location.href);
         const rootRelativePathPrefix = docUrl.pathname.replace(/([^.]\.zim\w?\w?\/).+$/i, '$1');
         
