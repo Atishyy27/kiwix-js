@@ -15,9 +15,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
       - run: npm ci
       - run: npx eslint www/js tests/unit
       - run: npm run test-unit
