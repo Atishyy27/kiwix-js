@@ -379,7 +379,7 @@ async function handleFolderOrFileDropViaWebkit (event) {
     if (entry.isFile) {
         // entry.file() hands the File to a callback, so it must be called (as for the files of a folder below)
         const file = await new Promise(function (resolve, reject) {
-            entry.file(resolve, reject);
+            entry.file(function () { resolve(entry.file); }, reject);
         });
         settingsStore.setItem('zimFilenames', [entry.name].join('|'), Infinity);
         updateZimDropdownOptions([entry.name], entry.name);
