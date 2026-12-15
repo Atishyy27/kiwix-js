@@ -288,7 +288,7 @@ function getImageHTMLFromNode (node, baseURL, pathPrefix) {
     if (firstImage) {
         // Calculate root relative URL of image
         const imageSrc = firstImage.getAttribute('src');
-        const imageZimURL = encodeZimPath(uiUtil.deriveZimUrlFromRelativeUrl(imageSrc, baseURL));
+        const imageZimURL = encodeURI(uiUtil.deriveZimUrlFromRelativeUrl(imageSrc, baseURL));
         firstImage.src = pathPrefix + imageZimURL;
         return firstImage.outerHTML;
     }
